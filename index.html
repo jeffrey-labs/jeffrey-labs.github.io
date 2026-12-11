@@ -1,38 +1,766 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>你的名字 | 个人主页</title>
-<style>
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 720px; margin: 60px auto; padding: 0 20px; line-height: 1.8; color: #222; }
-  h1 { font-size: 32px; margin-bottom: 4px; }
-  .tag { color: #666; margin-top: 0; }
-  a { color: #0969da; text-decoration: none; }
-  h2 { margin-top: 40px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chunming Jiang — Java Architect | Backend Technical Lead</title>
+  <style>
+    :root {
+      --ink-primary: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --brand-navy: #1e3a5f;
+      --brand-accent: #2563eb;
+      --surface-page: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-canvas: #e2e8f0;
+      --border-strong: #1e3a5f;
+      --border-light: #e2e8f0;
+      --border-hairline: #f1f5f9;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 11mm 13mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink-body);
+      font-size: 9.4pt;
+      line-height: 1.48;
+      background: var(--surface-page);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--brand-accent);
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Floating Print Action (Screen Only) */
+    .print-bar {
+      display: none;
+    }
+
+    /* —— Header —— */
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--border-strong);
+      position: relative;
+    }
+
+    .resume-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 72px;
+      height: 2px;
+      background: var(--brand-accent);
+    }
+
+    h1.name {
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+    }
+
+    .subtitle {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: var(--brand-navy);
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .subtitle-divider {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2.5px;
+      font-size: 8.9pt;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-icon {
+      width: 12px;
+      height: 12px;
+      color: var(--brand-navy);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    /* —— Section Headings —— */
+    section {
+      margin-bottom: 10px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2.section-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: var(--brand-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin: 0 0 7px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h2.section-title::before {
+      content: "";
+      width: 3.5px;
+      height: 12px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--brand-navy) 0%, var(--brand-accent) 100%);
+      flex-shrink: 0;
+    }
+
+    /* —— Summary —— */
+    .summary-box {
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--brand-navy);
+      padding: 7px 11px;
+      border-radius: 0 4px 4px 0;
+      color: var(--ink-body);
+      line-height: 1.5;
+    }
+
+    /* —— Core Skills —— */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 202px 1fr;
+      column-gap: 14px;
+      row-gap: 0;
+    }
+
+    .skill-label,
+    .skill-value {
+      padding: 3px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      line-height: 1.44;
+    }
+
+    .skills-grid > :nth-last-child(-n+2) {
+      border-bottom: none;
+      padding-bottom: 1px;
+    }
+
+    .skill-label {
+      font-weight: 600;
+      font-size: 8.95pt;
+      color: var(--brand-navy);
+    }
+
+    .skill-value {
+      color: var(--ink-body);
+    }
+
+    /* —— Professional Experience —— */
+    .job {
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .job:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .job-head {
+      margin-bottom: 4px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .job-row-primary {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .company {
+      font-size: 10.4pt;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.005em;
+    }
+
+    .dates {
+      font-size: 8.75pt;
+      font-weight: 600;
+      color: var(--brand-navy);
+      background: #f1f5f9;
+      padding: 1px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .job-row-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1.5px;
+      font-size: 9.15pt;
+    }
+
+    .role-title {
+      font-weight: 600;
+      color: var(--brand-navy);
+    }
+
+    .role-meta {
+      color: var(--ink-muted);
+      font-size: 8.85pt;
+    }
+
+    .dot-sep {
+      color: #cbd5e1;
+    }
+
+    /* Bullet Lists */
+    ul.bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul.bullets > li {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 3.5px;
+      line-height: 1.47;
+    }
+
+    ul.bullets > li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.bullets > li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 0.6em;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+    }
+
+    /* Nested Sub-Bullets (Project Breakdown) */
+    ul.sub-bullets {
+      list-style: none;
+      margin: 2.5px 0 3px 2px;
+      padding-left: 8px;
+      border-left: 1.5px solid var(--border-light);
+    }
+
+    ul.sub-bullets > li {
+      position: relative;
+      padding-left: 11px;
+      margin-bottom: 2.5px;
+      line-height: 1.45;
+    }
+
+    ul.sub-bullets > li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.sub-bullets > li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.2px solid #64748b;
+    }
+
+    /* Tech Stack Footer Bar */
+    .tech-stack {
+      margin-top: 5px;
+      padding: 3.5px 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      font-size: 8.55pt;
+      color: #475569;
+      line-height: 1.4;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .tech-stack-label {
+      font-weight: 700;
+      color: var(--brand-navy);
+      text-transform: uppercase;
+      font-size: 7.8pt;
+      letter-spacing: 0.05em;
+      margin-right: 5px;
+    }
+
+    /* —— Education —— */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .edu-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .edu-detail {
+      font-size: 9pt;
+      color: #475569;
+      margin-top: 1px;
+    }
+
+    /* —— Certifications & Honors —— */
+    .cert-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 18px;
+      row-gap: 4px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cert-grid li {
+      position: relative;
+      padding-left: 12px;
+      line-height: 1.42;
+      color: var(--ink-body);
+    }
+
+    .cert-grid li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 0.58em;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 1px;
+      transform: rotate(45deg);
+      background: var(--brand-navy);
+    }
+
+    /* —— Screen View (A4 Paper Presentation) —— */
+    @media screen {
+      html {
+        background: var(--surface-canvas);
+      }
+
+      body {
+        max-width: 210mm;
+        margin: 28px auto 40px;
+        padding: 13mm 15mm;
+        border-radius: 6px;
+        box-shadow:
+          0 10px 30px -5px rgba(15, 23, 42, 0.12),
+          0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      }
+
+      .print-bar {
+        display: flex;
+        justify-content: flex-end;
+        max-width: 210mm;
+        margin: 16px auto -16px;
+        padding: 0 2px;
+      }
+
+      .print-btn {
+        appearance: none;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: var(--ink-primary);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 13px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        transition: all 0.15s ease;
+      }
+
+      .print-btn:hover {
+        background: var(--brand-navy);
+        color: #ffffff;
+        border-color: var(--brand-navy);
+      }
+    }
+
+    /* —— Mobile Responsive —— */
+    @media screen and (max-width: 720px) {
+      body {
+        margin: 0;
+        padding: 20px 18px;
+        border-radius: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .resume-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .contact-list {
+        align-items: flex-start;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-label {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .skill-value {
+        padding-top: 1px;
+        padding-bottom: 5px;
+      }
+
+      .job-row-primary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* —— Print Optimization —— */
+    @media print {
+      .print-bar {
+        display: none !important;
+      }
+
+      body {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="print-bar">
+    <button class="print-btn" type="button" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Print / Save PDF
+    </button>
+  </div>
 
-<h1>你的名字</h1>
-<p class="tag">一句话介绍自己，比如：独立开发者 / 全栈工程师</p>
+  <header class="resume-header">
+    <div class="header-main">
+      <h1 class="name">Chunming Jiang</h1>
+      <div class="subtitle">
+        <span>Java Architect</span>
+        <span class="subtitle-divider">|</span>
+        <span>Backend Technical Lead</span>
+      </div>
+    </div>
+    <ul class="contact-list">
+      <li class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Shanghai, China</span>
+      </li>
+      <li class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <a href="tel:+8619901712802">+86 199 0171 2802</a>
+      </li>
+      <li class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        <a href="mailto:19901712802@163.com">19901712802@163.com</a>
+      </li>
+    </ul>
+  </header>
 
-<p>你好，我是 XXX，目前在做 XXX。欢迎联系我。</p>
+  <section>
+    <h2 class="section-title">Professional Summary</h2>
+    <p class="summary-box">
+      Backend Architect and Technical Lead with 10+ years of experience building mission-critical distributed systems across fintech (cross-border settlement, wealth management, payment accounts) and e-commerce fulfillment. Former Assistant Vice President (AVP) at Citi, driving financial-grade microservice architecture and cross-border delivery. Selected highlights: launched a private-fund onboarding platform exceeding <strong>RMB 10B</strong> in 24-hour trading volume; scaled a digital-wallet account engine to <strong>tens of thousands of TPS</strong>; and reduced core API latency <strong>from 10s to 50ms</strong>. Over the past year, focused on enterprise generative-AI adoption with hands-on 0-to-1 delivery across RAG, ChatBI, and AI Agent systems.
+    </p>
+  </section>
 
-<h2>关于我</h2>
-<p>在这里写 2-3 句话介绍你的背景、技能和在做的事。</p>
+  <section>
+    <h2 class="section-title">Core Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-label">Backend</div>
+      <div class="skill-value">Java, Go, Python; Spring Boot, Spring Cloud, Spring MVC, MyBatis, JPA, Apache Camel, RESTful APIs, Gradle, Maven</div>
 
-<h2>我的项目</h2>
-<ul>
-  <li><a href="#">项目 1</a> —— 一句话介绍它能干什么</li>
-  <li><a href="#">项目 2</a> —— 一句话介绍它能干什么</li>
-</ul>
+      <div class="skill-label">Frontend</div>
+      <div class="skill-value">React, Vue, TypeScript</div>
 
-<h2>联系我</h2>
-<ul>
-  <li>GitHub：<a href="https://github.com/你的用户名">github.com/你的用户名</a></li>
-  <li>邮箱：你的邮箱@example.com</li>
-</ul>
+      <div class="skill-label">Distributed Systems &amp; Middleware</div>
+      <div class="skill-value">Kafka, RabbitMQ, IBM MQ, Redis (Distributed Locks), Seata, API Gateways (Spring Cloud Gateway, OpenResty, Kong)</div>
 
+      <div class="skill-label">Data &amp; Search</div>
+      <div class="skill-value">Oracle, MySQL, PostgreSQL, SQL Server, MongoDB, ClickHouse, Elasticsearch, OpenSearch, Spark, Kettle</div>
+
+      <div class="skill-label">Cloud Native &amp; Engineering</div>
+      <div class="skill-value">AWS, OpenShift, Kubernetes, Docker, Helm, Jenkins, Git, GitLab, Bitbucket, JFrog, SonarQube, Splunk</div>
+
+      <div class="skill-label">Security &amp; Governance</div>
+      <div class="skill-value">KMS/RSA Encryption, OAuth 2.0/OIDC, API Key, SiteMinder, SDLC, ITRS</div>
+
+      <div class="skill-label">AI &amp; LLMs</div>
+      <div class="skill-value">LangChain, LlamaIndex, LangGraph, RAG (Hybrid Retrieval / Reranking), NL2SQL, Milvus, MCP, FastAPI, Airflow</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Professional Experience</h2>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-row-primary">
+          <div class="company">Yinuo Pharmaceutical</div>
+          <div class="dates">Feb 2026 – Aug 2026</div>
+        </div>
+        <div class="job-row-secondary">
+          <span class="role-title">Head of AI Agent R&amp;D (Part-Time)</span>
+          <span class="dot-sep">·</span>
+          <span class="role-meta">Reported to Head of Lab</span>
+          <span class="dot-sep">·</span>
+          <span class="role-meta">Led a 5-Person Team</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><strong>Architected</strong> an AI drug-discovery SaaS platform (Java + Python), integrating a RAG knowledge base, real-time WebSocket chat, and Airflow research workflow orchestration for <strong>5+ R&amp;D teams and 20+ research scientists</strong>.</li>
+        <li><strong>Built</strong> a domain-specific RAG knowledge base over drug-discovery literature and experimental records, indexing <strong>20,000+ documents</strong> with <strong>89% Top-K retrieval accuracy</strong> and cutting literature research time <strong>from 1 hour to 5 minutes</strong>.</li>
+        <li><strong>Engineered</strong> a ChatBI data pipeline enabling natural-language queries across <strong>3 R&amp;D data sources</strong>, reducing report turnaround <strong>from 10 days to 5 minutes</strong>.</li>
+        <li><strong>Designed</strong> an in-house API gateway on OpenResty after evaluating Kong and Apache APISIX, implementing API Key / OAuth 2.0 authentication, sliding-window rate limiting, IP allowlists, and HMAC request signing across <strong>30+ external endpoints</strong>.</li>
+      </ul>
+      <div class="tech-stack"><span class="tech-stack-label">Tech Stack</span>Java, Python, Go, Claude / Gemini / OpenAI, LangChain, LlamaIndex, OpenResty, LuaJIT, WebSocket, Airflow, React, Redis, Kafka, ELK, Jira, Confluence</div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-row-primary">
+          <div class="company">Citi Financial Information Services (China) Co., Ltd.</div>
+          <div class="dates">Feb 2022 – Sep 2025</div>
+        </div>
+        <div class="job-row-secondary">
+          <span class="role-title">Assistant Vice President</span>
+          <span class="dot-sep">·</span>
+          <span class="role-meta">Shanghai, China</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><strong>Co-architected</strong> an international settlement and liquidity management platform—driving technology selection, architecture design, and service decomposition across <strong>30+ financial-grade microservices</strong> (Spring Boot, Spring Cloud, Oracle, Kafka, Redis, OpenShift). Supported cash management across <strong>6 global regions (North America, Europe, Middle East, Africa, Latin America, Asia-Pacific), 100+ countries, and 140+ currencies</strong>, processing <strong>500K daily transactions (~USD 2T daily volume)</strong> for <strong>2,000+ institutional and multinational clients</strong>.</li>
+        <li><strong>Delivered</strong> core modules including cross-border fund transfers, FX rate calculation, transaction cut-off rules, and Approval Workflow 2.0, reducing single-transaction approval time <strong>from 3 days to 5 minutes</strong>.</li>
+        <li><strong>Designed</strong> a reusable Redis distributed-lock component adopted by <strong>10+ microservices</strong>, eliminating duplicate scheduled-task execution across instances and reducing related production incidents <strong>to zero</strong>.</li>
+        <li><strong>Integrated</strong> jBPM to orchestrate long-running cash-position adjustment workflows, addressing complex manual approval stages, frequent process changes, full auditability, timeout escalations, and visual tracking.</li>
+        <li><strong>Built</strong> enterprise RAG and ChatBI services (hybrid retrieval + NL2SQL + AI agents) serving <strong>18 internal users</strong>, cutting business data-query time <strong>from 3 hours to 2–3 minutes</strong>.</li>
+        <li><strong>Implemented</strong> end-to-end data pipelines across Kafka, REST APIs, and databases using Apache Camel, connecting <strong>6 heterogeneous systems</strong> and reducing custom integration code by <strong>~20%</strong>.</li>
+        <li><strong>Enforced</strong> SDLC engineering standards—raising test coverage <strong>from 60% to 90%+</strong> and remediating <strong>100+ high-severity CVM / SonarQube findings</strong>—while integrating ITRS monitoring and production observability metrics.</li>
+        <li><strong>Led</strong> cross-border, cross-functional delivery across a <strong>5-member team in Shanghai and Bangalore</strong>, managing requirements review, task breakdown, scheduling, and acceptance for <strong>36+ consecutive on-time releases</strong>.</li>
+      </ul>
+      <div class="tech-stack"><span class="tech-stack-label">Tech Stack</span>Java, Python, Spring Boot, Spring Cloud, Oracle, PostgreSQL, ClickHouse, Ignite, Kafka, Redis, Apache Camel, jBPM, ELK, Vue, React, Docker, Kubernetes, OpenShift, ECS, Helm, Jenkins, TeamCity, uDeploy, AutoSys, SonarQube, Splunk, Jira, Confluence, ServiceNow</div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-row-primary">
+          <div class="company">Ping An Technology</div>
+          <div class="dates">Aug 2021 – Feb 2022</div>
+        </div>
+        <div class="job-row-secondary">
+          <span class="role-title">Senior Software Engineer</span>
+          <span class="dot-sep">·</span>
+          <span class="role-meta">Shanghai, China</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><strong>Built</strong> core transaction pathways of the Ping An Wallet funding-account system across account opening, payments, orders, and ledger modules, sustaining <strong>tens of thousands of TPS</strong> under high concurrency.</li>
+        <li><strong>Developed</strong> the P&amp;C insurance card-rebinding module and automated data-repair tooling to close order-logic gaps, resolving <strong>1,000+ abnormal order states</strong> and reducing related customer complaints <strong>to 0.005%</strong>.</li>
+        <li><strong>Built</strong> multi-line operational data extraction and reporting pipelines covering P&amp;C, Life, Consumer Finance, Pension, and Health Insurance for weekly, monthly, and annual YoY/MoM analytics.</li>
+        <li><strong>Executed</strong> emergency remediation of the Log4j RCE vulnerability—upgrading and deploying <strong>18 services within 3 days</strong>—and rolled out platform-wide log masking to eliminate sensitive-data exposure risks.</li>
+      </ul>
+      <div class="tech-stack"><span class="tech-stack-label">Tech Stack</span>Java, Go, PafaBoot, PafaCloud, Oracle, ELK, Vue, React, Nginx, WebLogic, Fortify, Docker, Shenbing CI/CD</div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-row-primary">
+          <div class="company">Shanghai Noah Investment (Group) Co., Ltd.</div>
+          <div class="dates">Feb 2019 – Jun 2021</div>
+        </div>
+        <div class="job-row-secondary">
+          <span class="role-title">Technical Lead, User Center</span>
+          <span class="dot-sep">·</span>
+          <span class="role-meta">Shanghai, China</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>
+          <strong>Gopher Private Fund Platform</strong> — Exceeded <strong>RMB 10B</strong> in trading volume within 24 hours of launch.
+          <ul class="sub-bullets">
+            <li><strong>Built</strong> the end-to-end onboarding pipeline—registration, KYC verification, card binding, risk assessment (integrated with external Kingdom system), and accredited-investor qualification—connecting UAMS, trading, and product systems to cut multi-channel account opening <strong>from 2 hours to 5 minutes</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Unified User &amp; Access Management System (UAMS)</strong> — Provided employee, org-chart, role, functional/data permission, SSO, and audit capabilities for <strong>dozens of internal products</strong>.
+          <ul class="sub-bullets">
+            <li><strong>Optimized</strong> core employee-profile APIs, cutting latency <strong>from ~10s to 50ms (↓99.5%)</strong>; implemented near-real-time MySQL binlog sync via Maxwell and refactored sync pipelines around RESTful APIs to reduce sync incidents <strong>to zero</strong>.</li>
+            <li><strong>Designed</strong> a reusable UAMS Client SDK and drove adoption across <strong>10+ business systems</strong>, standardizing permission integration and shortening per-system onboarding <strong>from 3 days to 0.5 days</strong>.</li>
+            <li><strong>Implemented</strong> API-layer KMS encryption, frontend RSA encryption, and field-level data masking to safeguard employee and client PII, passing <strong>12 internal and external security audits</strong>.</li>
+            <li><strong>Introduced</strong> Kettle ETL components to support organizational-hierarchy migrations and incremental synchronization.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Noah Messaging Platform (NMP, 0 → 1)</strong>
+          <ul class="sub-bullets">
+            <li><strong>Led</strong> service decomposition and data modeling to unify SMS, email, WeCom, in-app notifications, and mobile push capabilities.</li>
+            <li><strong>Built</strong> a unified messaging gateway on Spring Cloud Gateway and Spring Security (rate limiting, circuit breaking, JWT / OAuth 2.0 auth), delivering <strong>1M+ daily messages</strong> for <strong>20+ business teams</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Weixiao Fund Trading System</strong> — <strong>Introduced</strong> a state-machine engine to refactor subscription and redemption order transitions, lowering abnormal order-state rates <strong>to 0.03%</strong>.</li>
+      </ul>
+      <div class="tech-stack"><span class="tech-stack-label">Tech Stack</span>Java, Kotlin, Spring Boot, Spring Cloud, Apollo, MySQL, Oracle, Redis, Kafka, RabbitMQ, Docker, Kubernetes, ELK, Vue, React, LuaJIT, Nginx, Jira</div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-row-primary">
+          <div class="company">Yiguo Fresh (Group) Co., Ltd.</div>
+          <div class="dates">Sep 2015 – Feb 2019</div>
+        </div>
+        <div class="job-row-secondary">
+          <span class="role-title">Senior Software Engineer</span>
+          <span class="dot-sep">·</span>
+          <span class="role-meta">Shanghai, China</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><strong>Built</strong> the Order &amp; Fulfillment Middle Platform (OTS) bridging WMS and TMS, leveraging Quartz scheduling to power O2O 1-hour delivery across multi-channel order intake, splitting, status sync, exception compensation, and returns—processing <strong>800K daily orders</strong> with promotion peaks of <strong>300 orders/sec</strong>.</li>
+        <li><strong>Introduced</strong> Kafka for high-concurrency traffic buffering and asynchronous decoupling across catalog/raw-materials and warehouse/delivery flows, ensuring <strong>zero downtime</strong> during major sales events.</li>
+        <li><strong>Integrated</strong> <strong>10+ external channels</strong> (Mobile Taobao, Tmall Supermarket, Cainiao, Alibaba Logistics Bao) and third-party carriers (<strong>80% of total order volume</strong>); connected Alibaba Qimen to build the Financial Management System (FMS) for automated daily/monthly AR/AP reconciliation, cutting reconciliation time <strong>from 2–4 hours to 15 minutes</strong>.</li>
+        <li><strong>Integrated</strong> G7 real-time GPS tracking for live courier trajectory push and visualization, increasing on-time delivery rate <strong>to 96%</strong>.</li>
+        <li><strong>Built</strong> operational monitoring dashboards with Grafana, InfluxDB, and Prometheus, and contributed to the early master-data platform for regions, warehouses, and delivery stations.</li>
+      </ul>
+      <div class="tech-stack"><span class="tech-stack-label">Tech Stack</span>Java, C#, Spring Boot, .NET MVC, jQuery, HTML/CSS/JavaScript, Vue, Oracle, MongoDB, Redis, Kafka, RabbitMQ, ELK, Jira, Confluence</div>
+    </article>
+  </section>
+
+  <section>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="job-row-primary">
+          <div class="company">Shanghai University of Finance and Economics</div>
+          <div class="dates">Sep 2024 – Sep 2026</div>
+        </div>
+        <div class="edu-detail">School of Information Management and Engineering <span class="dot-sep">·</span> In-Service Master's Program (Coursework Completed)</div>
+      </div>
+      <div class="edu-item">
+        <div class="job-row-primary">
+          <div class="company">Changzhou University</div>
+          <div class="dates">Sep 2012 – Jun 2016</div>
+        </div>
+        <div class="edu-detail">B.Eng. in Computer Science and Technology</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Certifications &amp; Honors</h2>
+    <ul class="cert-grid">
+      <li><strong>Excellence Award</strong>, Alibaba Tianchi Hackathon RAG Project, &amp; NVIDIA Official RAG Certificate</li>
+      <li>Artificial Intelligence Skills Certificate, Ministry of Industry and Information Technology (MIIT)</li>
+      <li>Alibaba Certified AI Trainer</li>
+      <li>Google AI Professional Certificate</li>
+    </ul>
+  </section>
 </body>
 </html>
